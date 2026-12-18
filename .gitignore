@@ -1,0 +1,13 @@
+.env*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.coverage*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+schema.yml
+*.log
