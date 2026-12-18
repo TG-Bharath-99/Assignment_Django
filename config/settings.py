@@ -15,9 +15,11 @@ if RENDER_DEMO:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 else:
     ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
+if RENDER_DEMO and len(SECRET_KEY) < 32:
+    raise ImproperlyConfigured("Render requires a random secret of at least 32 characters.")
 if not DEV and (
     len(set(SECRET_KEY)) < 10
-    or len(SECRET_KEY) < 50
+    or (not RENDER_DEMO and len(SECRET_KEY) < 50)
     or "*" in ALLOWED_HOSTS
     or SECRET_KEY.startswith("dev-")
     or os.environ["POSTGRES_PASSWORD"].startswith("dev-")
