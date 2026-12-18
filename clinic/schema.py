@@ -1,8 +1,8 @@
 from drf_spectacular.utils import OpenApiExample, extend_schema_serializer
 
 
-def example(name, **values):
-    return extend_schema_serializer(examples=[OpenApiExample(name, value=values, request_only=True)])
+def example(title, /, **values):
+    return extend_schema_serializer(examples=[OpenApiExample(title, value=values, request_only=True)])
 
 
 def errors(result, **kwargs):
