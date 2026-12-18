@@ -33,9 +33,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ["name"]
 
     class Meta:
-        constraints = [
-            models.UniqueConstraint(Lower("email"), name="unique_lower_email")
-        ]
+        constraints = [models.UniqueConstraint(Lower("email"), name="unique_lower_email")]
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
@@ -83,6 +81,4 @@ class PatientDoctorMapping(models.Model):
 
     class Meta:
         ordering = ["-id"]
-        constraints = [
-            models.UniqueConstraint(fields=["patient", "doctor"], name="unique_assignment")
-        ]
+        constraints = [models.UniqueConstraint(fields=["patient", "doctor"], name="unique_assignment")]
