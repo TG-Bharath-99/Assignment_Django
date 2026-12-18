@@ -221,3 +221,23 @@ def test_probes_schema(client, monkeypatch):
     assert "/api/patients/" in client.get("/api/schema/").data["paths"]
     monkeypatch.setattr(connections["default"], "is_usable", lambda: False)
     assert client.get("/ready/").status_code == 503
+
+
+def test_two_logins(client):
+    second = dict(ACCOUNT, email="second@example.test")
+    for body in (ACCOUNT, second):
+        assert client.post(AUTH + "register/", body).status_code == 201
+    first = client.post(AUTH + "login/", ACCOUNT).data
+    client.credentials(HTTP_AUTHORIZATION="Bearer " + first["access"])
+    patient = client.post(P, PATIENT).data
+    doctor = client.post(D, DOCTOR).data
+    data = {"patient": patient["id"], "doctor": doctor["id"]}
+    link = client.post(M, data).data
+    token = client.post(AUTH + "login/", second).data
+    client.credentials(HTTP_AUTHORIZATION="Bearer " + token["access"])
+    assert client.get(P).data["count"] == 0
+    assert client.get(f"{P}{patient['id']}/").status_code == 404
+    assert client.delete(f"{M}{link['id']}/").status_code == 404
+    assert client.post(M, data).status_code == 400
+    assert client.get(D).data["count"] == 1
+    assert client.post(AUTH + "logout/", {"refresh": first["refresh"]}).status_code == 400

@@ -63,7 +63,9 @@ class Patient(Record):
     email = models.EmailField(blank=True)
     address = models.CharField(max_length=500)
     blood_group = models.CharField(
-        max_length=3, blank=True, choices=[(x, x) for x in "A+ A- B+ B- AB+ AB- O+ O-".split()]
+        max_length=3,
+        blank=True,
+        choices=[(x, x) for x in "A+ A- B+ B- AB+ AB- O+ O-".split()],
     )
 
 

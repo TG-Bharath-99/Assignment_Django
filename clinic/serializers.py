@@ -115,7 +115,12 @@ class DoctorData(serializers.ModelSerializer):
 
 @example("Assignment", patient=1, doctor=2)
 class Assignment(serializers.ModelSerializer):
-    patient = serializers.PrimaryKeyRelatedField(queryset=Patient.objects.none())
+    patient = serializers.PrimaryKeyRelatedField(
+        queryset=Patient.objects.none(), pk_field=serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    )
+    doctor = serializers.PrimaryKeyRelatedField(
+        queryset=Doctor.objects.all(), pk_field=serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    )
 
     class Meta:
         model = PatientDoctorMapping
