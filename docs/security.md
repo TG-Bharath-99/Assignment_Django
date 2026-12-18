@@ -1,6 +1,6 @@
 # Security review
 
-Source review only. Runtime and dependency audit evidence is pending.
+Backend #5 passed the PostgreSQL API tests and pip-audit at fe6ba82. The audit covers known advisories for installed packages at the time of the run. A deployment security review remains separate.
 
 - Patient querysets restrict every action to request.user. Object permissions repeat the check. Private detail misses return 404. Mapping creation restricts patient choices and returns 400 for missing or inaccessible IDs. Mapping reads and deletes filter through the patient owner.
 - Doctor contact data is shared across authenticated users by design. Unauthorized edits return 403. Only superusers have the administrative override. Staff status alone grants no override.

@@ -5,8 +5,8 @@
 3. Add patient and doctor CRUD, pagination and directory search. Code written.
 4. Implement method-specific assignments and probes. Code written.
 5. Package Compose, schema, seed and Postman workflow. Compose config parsed.
-6. Write pytest integration tests and CI checks. Execution pending.
-7. Document implementation and review risks. Runtime review pending.
-8. Review tracked files and publish only after approval and successful verification.
+6. Write pytest integration tests and CI checks. Backend #5 passed at fe6ba82.
+7. Document implementation and review risks. CI verified the API against PostgreSQL. Live endpoint checks remain separate.
+8. Publish with approval and track deployment separately from CI. Render reported 5cde714 live.
 
 Track evidence in [assignment compliance](assignment-compliance.md).

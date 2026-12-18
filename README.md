@@ -4,9 +4,15 @@ WhatBytes backend internship assignment. The API keeps patient records private t
 
 [**Open Swagger UI**](https://whatbytes-healthcare-backend.onrender.com/api/docs/) | [Health](https://whatbytes-healthcare-backend.onrender.com/health/) | [Database readiness](https://whatbytes-healthcare-backend.onrender.com/ready/)
 
-## Public demo setup
+[![Backend CI](https://github.com/TG-Bharath-99/Assignment_Django/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TG-Bharath-99/Assignment_Django/actions/workflows/ci.yml)
 
-Render marked commit 5cde714 live. The free service can take 50 seconds or more to wake up. The [Blueprint](render.yaml) provisions a web service and PostgreSQL. Free databases [expire after 30 days](https://render.com/docs/free). See the [verification checklist](docs/assignment-compliance.md) for outstanding tests.
+## Verification
+
+Backend #5 passed on [fe6ba82](https://github.com/TG-Bharath-99/Assignment_Django/commit/fe6ba82). The suite defines **27 pytest cases** including two-user isolation and concurrent doctor assignment. The **20 Postman requests** cover all 16 required operations with 24 assertions. Open the run summary under PostgreSQL verification for execution counts and measured coverage.
+
+## Public demo
+
+Render marked commit 5cde714 live. The free service can take 50 seconds or more to wake up. The [Blueprint](render.yaml) provisions a web service and PostgreSQL. Free databases [expire after 30 days](https://render.com/docs/free). See the [verification checklist](docs/assignment-compliance.md) for verification scope.
 
 The render-demo profile uses the Render hostname, trusts HTTPS forwarding from Render's edge, runs migrations on startup and exposes interactive documentation. Use it only behind that proxy. Debug and demo seeding stay disabled. Use synthetic data exclusively. Registration is public and the doctor directory is shared. Check /ready/ and /api/docs/ on the assigned HTTPS domain before sharing it.
 
