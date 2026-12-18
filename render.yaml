@@ -11,7 +11,7 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /ready/
-    dockerCommand: /bin/sh -c 'python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:10000'
+    dockerCommand: python -m config.render_start
     envVars:
       - key: APP_ENV
         value: render-demo
