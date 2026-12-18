@@ -24,7 +24,12 @@ class SignIn(TokenObtainPairView):
     serializer_class = Login
     throttle_scope = "auth"
 
-    @extend_schema(responses=inline_serializer("Pair", fields={"access": serializers.CharField(), "refresh": serializers.CharField()}))
+    @extend_schema(
+        responses=inline_serializer(
+            "Pair",
+            fields={"access": serializers.CharField(), "refresh": serializers.CharField()},
+        )
+    )
     def post(self, request, *args, **kwargs):
         return super().post(request, *args, **kwargs)
 

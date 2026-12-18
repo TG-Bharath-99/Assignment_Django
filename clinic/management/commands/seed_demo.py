@@ -24,9 +24,23 @@ class Command(BaseCommand):
             elif not user.check_password(password):
                 raise CommandError("Existing account has different credentials.")
             patient, _ = Patient.objects.get_or_create(
-                created_by=user, name=f"Sample {i}", defaults={"gender": "other", "date_of_birth": "1990-01-01", "address": "Test Street", "phone_number": "5550100"}
+                created_by=user,
+                name=f"Sample {i}",
+                defaults={
+                    "gender": "other",
+                    "date_of_birth": "1990-01-01",
+                    "address": "Test Street",
+                    "phone_number": "5550100",
+                },
             )
             doctor, _ = Doctor.objects.get_or_create(
-                created_by=user, email=f"doctor{i}@example.test", defaults={"name": f"Doctor {i}", "specialization": specialty, "hospital_name": "Test Clinic", "phone_number": "5550123"}
+                created_by=user,
+                email=f"doctor{i}@example.test",
+                defaults={
+                    "name": f"Doctor {i}",
+                    "specialization": specialty,
+                    "hospital_name": "Test Clinic",
+                    "phone_number": "5550123",
+                },
             )
             PatientDoctorMapping.objects.get_or_create(patient=patient, doctor=doctor)

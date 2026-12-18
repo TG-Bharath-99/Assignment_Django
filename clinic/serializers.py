@@ -6,8 +6,10 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken, TokenError
 
 from .models import Doctor, Patient, PatientDoctorMapping, User
+from .schema import example
 
 
+@example("Register", name="Sample", email="user@example.test", password="<choose a unique passphrase>")
 class Register(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False, max_length=128)
 
@@ -49,12 +51,32 @@ class Logout(serializers.Serializer):
             raise serializers.ValidationError("Invalid refresh token.")
 
 
+@example(
+    "PatientData",
+    name="Sample",
+    gender="other",
+    date_of_birth="1990-01-01",
+    phone_number="5550100",
+    address="Test Road",
+)
 class PatientData(serializers.ModelSerializer):
     email = serializers.EmailField(required=False, allow_blank=True, default="", max_length=254)
 
     class Meta:
         model = Patient
-        fields = ["id", "created_by", "name", "phone_number", "date_of_birth", "gender", "address", "email", "blood_group", "created_at", "updated_at"]
+        fields = [
+            "id",
+            "created_by",
+            "name",
+            "phone_number",
+            "date_of_birth",
+            "gender",
+            "address",
+            "email",
+            "blood_group",
+            "created_at",
+            "updated_at",
+        ]
         read_only_fields = ["created_by"]
         extra_kwargs = {"blood_group": {"default": ""}}
 
@@ -64,14 +86,34 @@ class PatientData(serializers.ModelSerializer):
         return value
 
 
+@example(
+    "DoctorData",
+    name="Sample",
+    specialization="Neurology",
+    hospital_name="Example",
+    email="doc@example.test",
+    phone_number="5550101",
+)
 class DoctorData(serializers.ModelSerializer):
     class Meta:
         model = Doctor
-        fields = ["id", "created_by", "name", "specialization", "phone_number", "hospital_name", "email", "years_of_experience", "created_at", "updated_at"]
+        fields = [
+            "id",
+            "created_by",
+            "name",
+            "specialization",
+            "phone_number",
+            "hospital_name",
+            "email",
+            "years_of_experience",
+            "created_at",
+            "updated_at",
+        ]
         read_only_fields = ["created_by"]
         extra_kwargs = {"years_of_experience": {"default": None}}
 
 
+@example("Assignment", patient=1, doctor=2)
 class Assignment(serializers.ModelSerializer):
     patient = serializers.PrimaryKeyRelatedField(queryset=Patient.objects.none())
 

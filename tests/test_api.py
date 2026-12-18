@@ -17,8 +17,20 @@ P = "/api/patients/"
 D = "/api/doctors/"
 M = "/api/mappings/"
 ACCOUNT = {"name": "Example", "email": "Case@example.test", "password": "sample!Example2837"}
-PATIENT = {"name": "Synthetic", "gender": "other", "address": "Test Road", "date_of_birth": "2000-01-01", "phone_number": "+15550100"}
-DOCTOR = {"name": "Dr Sample", "specialization": "Radiology", "hospital_name": "Test", "phone_number": "5550123", "email": "doc@example.test"}
+PATIENT = {
+    "name": "Synthetic",
+    "gender": "other",
+    "address": "Test Road",
+    "date_of_birth": "2000-01-01",
+    "phone_number": "+15550100",
+}
+DOCTOR = {
+    "name": "Dr Sample",
+    "specialization": "Radiology",
+    "hospital_name": "Test",
+    "phone_number": "5550123",
+    "email": "doc@example.test",
+}
 
 
 @pytest.fixture(autouse=True)
@@ -148,12 +160,20 @@ def test_route_and_constraints(client, pair):
     assert not PatientDoctorMapping.objects.exists() and Doctor.objects.exists()
 
 
-@pytest.mark.parametrize("url,body", [
-    (P, {}), (D, {}), (M, {}), (M, {"patient": 0, "doctor": 0}),
-    (P, dict(PATIENT, date_of_birth="2999-01-01")), (P, dict(PATIENT, gender="invalid")),
-    (P, dict(PATIENT, phone_number="abc")), (D, dict(DOCTOR, email="bad")),
-    (D, dict(DOCTOR, years_of_experience=-1)),
-])
+@pytest.mark.parametrize(
+    "url,body",
+    [
+        (P, {}),
+        (D, {}),
+        (M, {}),
+        (M, {"patient": 0, "doctor": 0}),
+        (P, dict(PATIENT, date_of_birth="2999-01-01")),
+        (P, dict(PATIENT, gender="invalid")),
+        (P, dict(PATIENT, phone_number="abc")),
+        (D, dict(DOCTOR, email="bad")),
+        (D, dict(DOCTOR, years_of_experience=-1)),
+    ],
+)
 def test_invalid(owner, client, url, body):
     assert client.post(url, body).status_code == 400
 

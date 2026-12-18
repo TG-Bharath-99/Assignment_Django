@@ -46,7 +46,8 @@ class Record(models.Model):
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=120)
     phone_number = models.CharField(
-        max_length=16, validators=[RegexValidator(r"^\+?[0-9]{7,15}$", "Use 7-15 digits with optional leading +.")]
+        max_length=16,
+        validators=[RegexValidator(r"^\+?[0-9]{7,15}$", "Use 7-15 digits with optional leading +.")],
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -61,7 +62,9 @@ class Patient(Record):
     gender = models.CharField(max_length=12, choices=[(x, x) for x in ("female", "male", "other", "unspecified")])
     email = models.EmailField(blank=True)
     address = models.CharField(max_length=500)
-    blood_group = models.CharField(max_length=3, blank=True, choices=[(x, x) for x in "A+ A- B+ B- AB+ AB- O+ O-".split()])
+    blood_group = models.CharField(
+        max_length=3, blank=True, choices=[(x, x) for x in "A+ A- B+ B- AB+ AB- O+ O-".split()]
+    )
 
 
 class Doctor(Record):

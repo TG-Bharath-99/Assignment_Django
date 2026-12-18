@@ -8,4 +8,6 @@ class Owner(BasePermission):
 
 class DirectoryAccess(Owner):
     def has_object_permission(self, request, view, obj):
-        return request.method in SAFE_METHODS or request.user.is_superuser or super().has_object_permission(request, view, obj)
+        if request.method in SAFE_METHODS or request.user.is_superuser:
+            return True
+        return super().has_object_permission(request, view, obj)

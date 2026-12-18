@@ -1,0 +1,40 @@
+name: Backend
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: health
+          POSTGRES_USER: health
+          POSTGRES_PASSWORD: dev-local-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U health -d health"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          cp .env.example .env
+          pip install -r requirements-dev.txt
+          pip check
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate --noinput
+      - run: pytest --cov=clinic --cov-report=term-missing
+      - run: python manage.py spectacular --file schema.yml --validate
+      - run: |
+          docker compose config -q
+          docker build -t health:test .
+      - run: ruff check .
+      - run: ruff format --check .
+      - if: always()
+        run: pip-audit
