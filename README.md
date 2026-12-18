@@ -2,11 +2,11 @@
 
 WhatBytes backend internship assignment. The API keeps patient records private to their creators while allowing authenticated users to share a doctor directory. A separate assignment resource connects the two.
 
-**Review status** The initial migration and isolated model checks completed locally. Docker Compose parsed successfully. Package downloads and Docker startup were blocked. PostgreSQL, HTTP behavior, CI, test counts and coverage remain unverified. See [compliance](docs/assignment-compliance.md).
+[**Open Swagger UI**](https://whatbytes-healthcare-backend.onrender.com/api/docs/) | [Health](https://whatbytes-healthcare-backend.onrender.com/health/) | [Database readiness](https://whatbytes-healthcare-backend.onrender.com/ready/)
 
 ## Public demo setup
 
-Deployment is pending. After publishing the repository, select it in Render's Blueprint setup using [render.yaml](render.yaml). Proceed only if both resources are free and the account has no billable usage. Free PostgreSQL databases [expire after 30 days](https://render.com/docs/free). Delete the demo resources after review.
+Render marked commit 5cde714 live. The free service can take 50 seconds or more to wake up. The [Blueprint](render.yaml) provisions a web service and PostgreSQL. Free databases [expire after 30 days](https://render.com/docs/free). See the [verification checklist](docs/assignment-compliance.md) for outstanding tests.
 
 The render-demo profile uses the Render hostname, trusts HTTPS forwarding from Render's edge, runs migrations on startup and exposes interactive documentation. Use it only behind that proxy. Debug and demo seeding stay disabled. Use synthetic data exclusively. Registration is public and the doctor directory is shared. Check /ready/ and /api/docs/ on the assigned HTTPS domain before sharing it.
 

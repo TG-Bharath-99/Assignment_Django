@@ -18,4 +18,4 @@ Implemented paths are listed below. Tests are written and pending execution agai
 - [ ] Resolve dependencies and run Ruff, deployment checks and security audit.
 - [ ] Apply migrations, run PostgreSQL tests and two-user smoke test, measure coverage and choose threshold.
 - [ ] Start Compose, inspect Swagger, execute collection and validate CI on GitHub.
-- [ ] Obtain publication approval and verify remote URL.
+- [x] Publish to [GitHub](https://github.com/TG-Bharath-99/Assignment_Django) and deploy on Render (5cde714).
