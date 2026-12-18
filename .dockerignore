@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!manage.py
+!config
+!clinic
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem
