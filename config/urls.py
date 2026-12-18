@@ -19,7 +19,7 @@ urlpatterns = [
     path("health/", views.Health.as_view()),
     path("ready/", views.Ready.as_view()),
 ]
-if settings.DEV:
+if settings.DEV or settings.RENDER_DEMO:
     urlpatterns += [
         path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
         path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),

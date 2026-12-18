@@ -9,7 +9,12 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 DEV = os.getenv("APP_ENV") == "development"
 DEBUG = DEV and os.getenv("DEBUG") == "1"
 SECRET_KEY = os.environ["SECRET_KEY"]
-ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
+RENDER_DEMO = os.getenv("APP_ENV") == "render-demo"
+if RENDER_DEMO:
+    ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+else:
+    ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
 if not DEV and (
     len(set(SECRET_KEY)) < 10
     or len(SECRET_KEY) < 50

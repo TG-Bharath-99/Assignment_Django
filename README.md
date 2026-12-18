@@ -4,6 +4,12 @@ WhatBytes backend internship assignment. The API keeps patient records private t
 
 **Review status** The initial migration and isolated model checks completed locally. Docker Compose parsed successfully. Package downloads and Docker startup were blocked. PostgreSQL, HTTP behavior, CI, test counts and coverage remain unverified. See [compliance](docs/assignment-compliance.md).
 
+## Public demo setup
+
+Deployment is pending. After publishing the repository, select it in Render's Blueprint setup using [render.yaml](render.yaml). Proceed only if both resources are free and the account has no billable usage. Free PostgreSQL databases [expire after 30 days](https://render.com/docs/free). Delete the demo resources after review.
+
+The render-demo profile uses the Render hostname, trusts HTTPS forwarding from Render's edge, runs migrations on startup and exposes interactive documentation. Use it only behind that proxy. Debug and demo seeding stay disabled. Use synthetic data exclusively. Registration is public and the doctor directory is shared. Check /ready/ and /api/docs/ on the assigned HTTPS domain before sharing it.
+
 ## Start locally
 
 Install Docker with Compose v2 or later and start its engine. From the repository root, create the development configuration once.
@@ -20,7 +26,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-Use synthetic data only. The example credentials are public development placeholders. The API binds to loopback. PostgreSQL has no published port. A migration job must succeed before Gunicorn starts. Check [readiness](http://localhost:8000/ready/) then open [Swagger](http://localhost:8000/api/docs/), [ReDoc](http://localhost:8000/api/redoc/) or the [schema](http://localhost:8000/api/schema/). Documentation routes require development mode.
+Use synthetic data only. The example credentials are public development placeholders. The API binds to loopback. PostgreSQL has no published port. A migration job must succeed before Gunicorn starts. Check [readiness](http://localhost:8000/ready/) then open [Swagger](http://localhost:8000/api/docs/), [ReDoc](http://localhost:8000/api/redoc/) or the [schema](http://localhost:8000/api/schema/). Documentation routes are enabled in development and render-demo only.
 
 Import both files in [postman/](postman/), select the imported environment, then run the collection in order. It creates a random synthetic login, saves both tokens and IDs locally, verifies expected statuses and deletes its healthcare records. The account remains. Clear local environment values after use.
 

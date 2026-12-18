@@ -1,0 +1,35 @@
+databases:
+  - name: whatbytes-db
+    plan: free
+    databaseName: health
+    user: health
+    ipAllowList: []
+
+services:
+  - type: web
+    name: whatbytes-healthcare-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready/
+    dockerCommand: /bin/sh -c 'python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:10000'
+    envVars:
+      - key: APP_ENV
+        value: render-demo
+      - key: SECRET_KEY
+        generateValue: true
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: whatbytes-db
+          property: host
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: whatbytes-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: whatbytes-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: whatbytes-db
+          property: password
