@@ -65,6 +65,8 @@ pip-audit
 docker compose config -q
 ```
 
+Open [Actions](https://github.com/TG-Bharath-99/Assignment_Django/actions) and select a run for pytest counts, coverage and Postman results. Newman runs the collection against an isolated Django HTTP server backed by PostgreSQL on the runner. The public Render instance is separate.
+
 Pushes and pull requests trigger [CI](.github/workflows/ci.yml) with Python dependency caching, PostgreSQL, Django checks, migration application, pytest coverage, schema validation, Compose and image checks, Ruff and an audit. Aim for 90% meaningful coverage. Set a gate after measuring the baseline.
 
 ## Configuration

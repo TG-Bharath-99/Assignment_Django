@@ -1,5 +1,5 @@
 name: Backend
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -29,7 +29,48 @@ jobs:
           python manage.py check
           python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput
-      - run: pytest --cov=clinic --cov-report=term-missing
+      - name: PostgreSQL integration tests and coverage
+        id: tests
+        run: |
+          pytest --cov=clinic --cov-report=term-missing --cov-report=json:coverage.json --junitxml=tests.xml
+      - name: Postman end-to-end workflow
+        id: postman
+        if: success() || steps.tests.outcome == 'failure'
+        run: |
+          python manage.py runserver 127.0.0.1:8000 --noreload &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ready/
+          npx --yes newman@6.2.1 run postman/health.postman_collection.json \
+            -e postman/local.postman_environment.json --env-var baseUrl=http://127.0.0.1:8000 \
+            --reporters cli,json --reporter-json-export "$RUNNER_TEMP/newman.json"
+      - name: Report measured results
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          print("## PostgreSQL verification")
+          print("- pytest outcome: ${{ steps.tests.outcome }}")
+          if Path("tests.xml").exists():
+              suite = ElementTree.parse("tests.xml").find("testsuite")
+              if suite is not None:
+                  counts = {k: int(suite.get(k, 0)) for k in ("tests", "failures", "errors", "skipped")}
+                  print("- Passed:", counts["tests"] - counts["failures"] - counts["errors"] - counts["skipped"])
+                  print("-", ", ".join(f"{k}: {v}" for k, v in counts.items()))
+          if Path("coverage.json").exists():
+              totals = json.loads(Path("coverage.json").read_text())["totals"]
+              print(f"- Coverage: {totals['percent_covered']:.2f}%")
+          print("- Postman outcome: ${{ steps.postman.outcome }}")
+          report = Path(os.environ["RUNNER_TEMP"]) / "newman.json"
+          if report.exists():
+              stats = json.loads(report.read_text())["run"]["stats"]
+              for key in ("requests", "assertions"):
+                  print(f"- {key}: {stats[key]['total']}, failed: {stats[key]['failed']}")
+              report.unlink()
+          PY
       - run: python manage.py spectacular --file schema.yml --validate
       - run: |
           docker compose config -q
